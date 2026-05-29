@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在她说出口之前 — 关于生育，你需要先知道的事</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EE;
+    --warm-white: #FDFCF8;
+    --charcoal: #181816;
+    --ink: #252520;
+    --muted: #6E6C65;
+    --faint: #A8A6A0;
+    --border: rgba(30,30,26,0.1);
+    --border-soft: rgba(30,30,26,0.055);
+    --teal: #1D9E75;
+    --teal-light: #DCF2EA;
+    --coral: #D04E28;
+    --coral-light: #FAECE7;
+    --purple: #4A42B0;
+    --purple-light: #ECEAFD;
+    --pink: #C44E78;
+    --pink-light: #FAE8F0;
+    --green: #326010;
+    --green-light: #E8F4DA;
+    --amber: #AD6B10;
+    --amber-light: #FAF0D8;
+    --gold: #C8A84B;
+    --midnight: #0D0D10;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── Progress Bar ─── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(200,168,75,0.6), rgba(255,255,255,0.9), rgba(200,168,75,0.6));
+    width: 0%;
+    transition: width 0.15s linear;
+    z-index: 1000;
+    box-shadow: 0 0 8px rgba(200,168,75,0.4);
+  }
+
+  /* ─── Chapter Nav ─── */
+  #chapter-nav {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(168,166,160,0.4);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+  }
+
+  .nav-dot.active {
+    background: var(--charcoal);
+    transform: scale(1.8);
+    box-shadow: 0 0 0 3px rgba(24,24,22,0.12);
+  }
+  .nav-dot:hover { background: var(--muted); transform: scale(1.4); }
+
+  .nav-dot .nav-label {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-dot:hover .nav-label { opacity: 1; }
+
+  /* ─── Sections ─── */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    background: var(--midnight);
+    color: var(--cream);
+    min-height: 100vh;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Particle canvas */
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Radial glow */
+  #hero::before {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  #hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: rgba(200,168,75,0.7);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+
+  #hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  #hero h1 em {
+    font-style: normal;
+    color: rgba(248,244,238,0.35);
+  }
+
+  #hero .subtitle {
+    font-size: 1rem;
+    color: rgba(248,244,238,0.45);
+    max-width: 460px;
+    margin: 0 auto 64px;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  #hero .scroll-cue {
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  #hero .scroll-cue span {
+    font-size: 10px;
+    color: rgba(248,244,238,0.3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 52px;
+    background: linear-gradient(to bottom, rgba(200,168,75,0.5), transparent);
+    animation: scrollPulse 2.5s 2s infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  /* ─── Chapter Labels ─── */
+  .chapter-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chapter-label::after {
+    content: '';
+    display: block;
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .chapter-title {
+    font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  .chapter-intro {
+    font-size: 0.975rem;
+    color: var(--muted);
+    margin-bottom: 52px;
+    max-width: 520px;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  /* ─── Chapter 0: Mirror (Quiz) ─── */
+  #chapter-0 {
+    background: var(--cream);
+  }
+
+  #chapter-0::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.04) 0%, transparent 70%);
+    top: 20%; right: -150px;
+    pointer-events: none;
+  }
+
+  .quiz-container { position: relative; }
+
+  .quiz-progress-bar {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .quiz-step-label {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    text-align: right;
+  }
+
+  .quiz-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 40px;
+    display: none;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+  }
+
+  .quiz-card.active { display: block; }
+
+  .quiz-question {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 30px;
+    line-height: 1.65;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+  .quiz-option {
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--ink);
+    transition: all 0.22s ease;
+    text-align: left;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .quiz-option:hover { border-color: rgba(30,30,26,0.2); transform: translateX(2px); }
+  .quiz-option:hover::before { opacity: 1; }
+
+  .quiz-option.selected {
+    border-color: var(--charcoal);
+    background: var(--charcoal);
+    color: white;
+    transform: translateX(0);
+  }
+
+  .quiz-option.selected::before { display: none; }
+
+  .quiz-reveal {
+    display: none;
+    margin-top: 22px;
+    padding: 22px 26px;
+    background: linear-gradient(135deg, var(--ink) 0%, #1a1a18 100%);
+    color: var(--cream);
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+
+  .quiz-reveal.show { display: block; animation: revealIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+
+  @keyframes revealIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .quiz-reveal strong { color: rgba(200,168,75,0.9); font-weight: 500; }
+  .quiz-reveal em { color: rgba(248,244,238,0.6); font-style: normal; }
+
+  .quiz-next-btn {
+    margin-top: 18px;
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: all 0.22s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quiz-next-btn:hover {
+    border-color: var(--charcoal);
+    color: var(--charcoal);
+    transform: translateX(3px);
+  }
+
+  .quiz-result {
+    display: none;
+    text-align: center;
+    padding: 56px 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.05);
+  }
+
+  .quiz-result.show { display: block; animation: revealIn 0.5s ease; }
+
+  .quiz-result h3 {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .quiz-result p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 36px;
+    line-height: 1.85;
+  }
+
+  /* ─── Data Viz: Ring Meters ─── */
+  .data-rings {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 40px 0;
+  }
+
+  .ring-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ring-svg { transform: rotate(-90deg); }
+
+  .ring-bg { fill: none; stroke: rgba(248,244,238,1); stroke-width: 5; }
+  .ring-fill {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .ring-label {
+    text-anchor: middle;
+    dominant-baseline: middle;
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--ink);
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+  }
+
+  .ring-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    max-width: 80px;
+    line-height: 1.5;
+  }
+
+  /* ─── Chapter 1: Before Deciding ─── */
+  #chapter-1 {
+    background: white;
+  }
+
+  #chapter-1::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,66,176,0.035) 0%, transparent 65%);
+    bottom: -200px; left: -200px;
+    pointer-events: none;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  .topic-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    background: white;
+  }
+
+  .topic-card:hover {
+    border-color: rgba(30,30,26,0.18);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .topic-header {
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .topic-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .topic-name {
+    font-size: 0.97rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .topic-sub { font-size: 0.8rem; color: var(--muted); }
+
+  .topic-arrow {
+    margin-left: auto;
+    color: var(--faint);
+    font-size: 14px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .topic-card.open .topic-arrow { transform: rotate(90deg); }
+
+  .topic-body {
+    display: none;
+    padding: 16px 24px 24px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.82;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .topic-card.open .topic-body { display: block; animation: revealIn 0.3s ease; }
+
+  .topic-body p { margin-bottom: 12px; }
+
+  .topic-body .highlight {
+    display: block;
+    background: var(--cream);
+    border-left: 2px solid var(--charcoal);
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    color: var(--ink);
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Cost visualization */
+  .cost-viz {
+    margin: 16px 0;
+  }
+
+  .cost-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .cost-bar-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    width: 60px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .cost-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .cost-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--ink), var(--muted));
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .cost-bar-amount {
+    font-size: 0.78rem;
+    color: var(--ink);
+    font-weight: 500;
+    width: 48px;
+    flex-shrink: 0;
+  }
+
+  /* ─── Chapter 2: Preparation ─── */
+  #chapter-2 {
+    background: var(--cream);
+  }
+
+  #chapter-2::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.07) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .prep-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 5px;
+    backdrop-filter: blur(10px);
+    width: fit-content;
+  }
+
+  .prep-tab {
+    padding: 9px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+
+  .prep-tab.active {
+    background: var(--charcoal);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .prep-tab:hover:not(.active) { color: var(--charcoal); }
+
+  .prep-content { display: none; }
+  .prep-content.active { display: block; animation: revealIn 0.35s ease; }
+
+  .prep-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .prep-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.25s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.025);
+  }
+
+  .prep-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(30,30,26,0.15);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+
+  .prep-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .prep-text h4 { font-size: 0.95rem; font-weight: 500; color: var(--ink); margin-bottom: 5px; }
+  .prep-text p { font-size: 0.84rem; color: var(--muted); line-height: 1.72; }
+
+  /* Sperm quality viz */
+  .sperm-factors {
+    margin: 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .factor-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .factor-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .factor-scale {
+    flex: 1;
+    height: 5px;
+    background: var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .factor-fill {
+    height: 100%;
+    border-radius: 3px;
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ─── Chapter 3: Timeline ─── */
+  #chapter-3 {
+    background: white;
+    padding-bottom: 100px;
+  }
+
+  .phase-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 4px;
+    width: fit-content;
+    border: 1px solid var(--border-soft);
+  }
+
+  .phase-tab {
+    padding: 9px 22px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .phase-tab.active {
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    font-weight: 500;
+  }
+
+  .timeline-track {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 8px;
+  }
+
+  .timeline-track::-webkit-scrollbar { display: none; }
+
+  .week-card {
+    min-width: 300px;
+    scroll-snap-align: start;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-right: 14px;
+    overflow: hidden;
+    background: white;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .week-card:hover {
+    border-color: rgba(30,30,26,0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+  }
+
+  .week-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border-soft);
+    position: relative;
+  }
+
+  .week-num {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .week-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .week-body { padding: 20px 26px; }
+
+  .week-section { margin-bottom: 18px; }
+
+  .week-section-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--faint);
+    margin-bottom: 7px;
+  }
+
+  .week-section p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.72;
+  }
+
+  .week-action {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.84rem;
+    color: var(--ink);
+    line-height: 1.65;
+    border-left: 2px solid var(--charcoal);
+  }
+
+  .week-action strong { font-weight: 500; }
+
+  .week-hidden {
+    background: linear-gradient(135deg, var(--charcoal), #1a1a18);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .week-hidden::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,168,75,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .week-hidden:hover { transform: scale(1.01); }
+  .week-hidden:hover::before { opacity: 1; }
+
+  .week-hidden .reveal-text { display: none; color: rgba(248,244,238,0.85); }
+  .week-hidden.revealed .hint { display: none; }
+  .week-hidden.revealed .reveal-text { display: block; animation: revealIn 0.35s ease; }
+
+  .timeline-scroll-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--faint);
+    margin-top: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── Scenario ─── */
+  .scenario-box {
+    margin-top: 52px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+  }
+
+  .scenario-header {
+    padding: 26px 30px;
+    background: linear-gradient(135deg, var(--charcoal), #1c1c1a);
+    color: var(--cream);
+  }
+
+  .scenario-header h3 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .scenario-header p { font-size: 0.83rem; color: rgba(248,244,238,0.45); }
+
+  .scenario-body { padding: 26px 30px; }
+
+  .scenario-question {
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.65;
+  }
+
+  .scenario-choices { display: flex; flex-direction: column; gap: 10px; }
+
+  .scenario-choice {
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition: all 0.22s ease;
+    text-align: left;
+    background: white;
+    font-family: inherit;
+  }
+
+  .scenario-choice:hover { border-color: rgba(30,30,26,0.2); color: var(--ink); transform: translateX(3px); }
+
+  .scenario-feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    animation: revealIn 0.4s ease;
+  }
+
+  .scenario-feedback.good { background: var(--green-light); color: var(--green); border: 1px solid rgba(50,96,16,0.12); }
+  .scenario-feedback.ok { background: var(--amber-light); color: var(--amber); border: 1px solid rgba(173,107,16,0.12); }
+  .scenario-feedback.bad { background: var(--coral-light); color: var(--coral); border: 1px solid rgba(208,78,40,0.12); }
+
+  .scenario-reset {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--faint);
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    letter-spacing: 0.04em;
+    font-family: inherit;
+  }
+
+  /* ─── Chapter 4: Truth ─── */
+  #chapter-4 {
+    background: var(--midnight);
+    color: var(--cream);
+  }
+
+  #chapter-4::before {
+    content: '';
+    position: absolute;
+    width: 1000px; height: 1000px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,78,120,0.05) 0%, transparent 60%);
+    top: -200px; right: -300px;
+    pointer-events: none;
+  }
+
+  #chapter-4 .chapter-label { color: rgba(255,255,255,0.2); }
+  #chapter-4 .chapter-title { color: var(--cream); }
+  #chapter-4 .chapter-intro { color: rgba(255,255,255,0.4); }
+
+  /* ─── Animated Counter Cards ─── */
+  .truth-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 48px 0;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 26px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,168,75,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); }
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-size: 2.4rem;
+    font-weight: 200;
+    color: white;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .stat-desc { font-size: 0.78rem; color: rgba(255,255,255,0.38); line-height: 1.65; }
+
+  /* ─── Pain Visualization ─── */
+  .pain-section {
+    margin: 52px 0;
+  }
+
+  .pain-title {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 28px;
+  }
+
+  .pain-gauge {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+
+  .pain-gauge-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pain-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .pain-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+
+  .pain-item-name {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .pain-item-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .pain-item-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .pain-item-score {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Sleep deprivation viz */
+  .sleep-viz {
+    margin: 48px 0;
+  }
+
+  .sleep-title {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 20px;
+  }
+
+  .sleep-timeline {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+
+  .sleep-block {
+    flex: 1;
+    height: 40px;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sleep-hour {
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .sleep-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .sleep-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.38);
+  }
+
+  .sleep-legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Truth items */
+  .truth-scroll-items { margin-top: 52px; }
+
+  .truth-item {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 36px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .truth-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+  .truth-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 14px;
+  }
+
+  .truth-text {
+    font-size: 0.93rem;
+    line-height: 1.82;
+    color: rgba(255,255,255,0.72);
+    font-weight: 300;
+  }
+
+  .truth-action {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .truth-action strong {
+    display: block;
+    color: rgba(200,168,75,0.85);
+    font-weight: 400;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── Chapter 5: Closing ─── */
+  #chapter-5 {
+    background: var(--cream);
+  }
+
+  #chapter-5::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.05) 0%, transparent 65%);
+    bottom: -200px; right: -200px;
+    pointer-events: none;
+  }
+
+  .letter-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 44px 48px;
+    margin-top: 44px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  .letter-prompt {
+    font-size: 0.82rem;
+    color: var(--faint);
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .letter-starters { display: flex; flex-direction: column; gap: 20px; }
+
+  .letter-starter {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .starter-label {
+    font-size: 0.88rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 11px;
+    flex-shrink: 0;
+    min-width: 140px;
+    font-weight: 400;
+  }
+
+  .starter-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 4px;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    line-height: 1.65;
+    resize: none;
+    min-height: 40px;
+    transition: border-color 0.2s;
+  }
+
+  .starter-input:focus { border-bottom-color: var(--teal); }
+  .starter-input::placeholder { color: var(--faint); font-size: 0.85rem; }
+
+  .letter-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    font-family: inherit;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--charcoal);
+    color: var(--charcoal);
+    transform: translateY(-1px);
+  }
+
+  .closing-line {
+    margin-top: 72px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.85;
+  }
+
+  .closing-line strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--ink);
+    font-weight: 300;
+    margin-top: 12px;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+
+  /* ─── Section Divider ─── */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ─── Scroll Reveal ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.0s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.08s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.16s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.24s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.32s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.40s; }
+
+  /* ─── Toast ─── */
+  #toast {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--charcoal);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ─── Cursor follower ─── */
+  #cursor-glow {
+    position: fixed;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.5s ease;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 680px) {
+    section { padding: 68px 22px; }
+    .truth-item { grid-template-columns: 1fr; gap: 22px; }
+    #chapter-nav { display: none; }
+    .letter-box { padding: 28px 24px; }
+    .starter-label { min-width: 90px; font-size: 0.8rem; }
+    .pain-comparison { grid-template-columns: 1fr; }
+    .truth-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="cursor-glow"></div>
+
+<nav id="chapter-nav">
+  <div class="nav-dot active" onclick="scrollToChapter(0)"><span class="nav-label">序言</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(1)"><span class="nav-label">镜子</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(2)"><span class="nav-label">决定之前</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(3)"><span class="nav-label">准备</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(4)"><span class="nav-label">十个月</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(5)"><span class="nav-label">真相</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(6)"><span class="nav-label">写下来</span></div>
+  <div class="nav-dot" onclick="scrollToChapter(7)"><span class="nav-label">宣言</span></div>
+</nav>
+
+<div id="toast"></div>
+
+<!-- ─── HERO ─── -->
+<section id="hero" data-chapter="0">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container" style="z-index:2;position:relative">
+    <p class="eyebrow">一份给伴侣的认知准备</p>
+    <h1>
+      在你说出<br>
+      <em>"我想要一个孩子"</em><br>
+      之前
+    </h1>
+    <p class="subtitle">
+      这不是说服你生育，也不是阻止你。<br>
+      这是让你先真正看见，这件事意味着什么。
+    </p>
+    <div class="scroll-cue" onclick="scrollToChapter(1)">
+      <span>向下探索</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 0: Mirror ─── -->
+<section id="chapter-0" data-chapter="1">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.0</div>
+    <h2 class="chapter-title reveal">先照一照镜子</h2>
+    <p class="chapter-intro reveal">
+      五道题，没有对错。只是想让你感受一下<br>
+      自己知道多少，以及还有多少你从来没想过。
+    </p>
+
+    <!-- Data rings: 三项直觉认知率 -->
+    <div class="data-rings reveal" id="rings-section">
+      <div class="ring-item">
+        <svg class="ring-svg" width="88" height="88" viewBox="0 0 88 88">
+          <circle class="ring-bg" cx="44" cy="44" r="36"/>
+          <circle class="ring-fill" id="ring-1" cx="44" cy="44" r="36"
+            stroke="#1D9E75"
+            stroke-dasharray="226.2"
+            stroke-dashoffset="226.2"/>
+          <text class="ring-label" x="44" y="44" transform="rotate(90,44,44)">18%</text>
+        </svg>
+        <div class="ring-sub">男性能准确估计孕吐严重程度</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="88" height="88" viewBox="0 0 88 88">
+          <circle class="ring-bg" cx="44" cy="44" r="36"/>
+          <circle class="ring-fill" id="ring-2" cx="44" cy="44" r="36"
+            stroke="#C44E78"
+            stroke-dasharray="226.2"
+            stroke-dashoffset="226.2"/>
+          <text class="ring-label" x="44" y="44" transform="rotate(90,44,44)">12%</text>
+        </svg>
+        <div class="ring-sub">知道产后抑郁真实发生率</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="88" height="88" viewBox="0 0 88 88">
+          <circle class="ring-bg" cx="44" cy="44" r="36"/>
+          <circle class="ring-fill" id="ring-3" cx="44" cy="44" r="36"
+            stroke="#4A42B0"
+            stroke-dasharray="226.2"
+            stroke-dashoffset="226.2"/>
+          <text class="ring-label" x="44" y="44" transform="rotate(90,44,44)">7%</text>
+        </svg>
+        <div class="ring-sub">了解会阴撕裂与恢复过程</div>
+      </div>
+      <div class="ring-item">
+        <svg class="ring-svg" width="88" height="88" viewBox="0 0 88 88">
+          <circle class="ring-bg" cx="44" cy="44" r="36"/>
+          <circle class="ring-fill" id="ring-4" cx="44" cy="44" r="36"
+            stroke="#AD6B10"
+            stroke-dasharray="226.2"
+            stroke-dashoffset="226.2"/>
+          <text class="ring-label" x="44" y="44" transform="rotate(90,44,44)">31%</text>
+        </svg>
+        <div class="ring-sub">能说出产后最重要的一件事</div>
+      </div>
+    </div>
+
+    <div class="quiz-container reveal">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="quiz-step-label" id="quiz-step-label">第 1 题 / 共 5 题</div>
+
+      <!-- Q1 -->
+      <div class="quiz-card active" id="qcard-0">
+        <p class="quiz-question">孕吐最严重的时候，一个女性一天可能呕吐多少次？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuiz(0, this, 'bad')">2–3次，通常早上</button>
+          <button class="quiz-option" onclick="selectQuiz(0, this, 'bad')">5–8次，还可以接受</button>
+          <button class="quiz-option" onclick="selectQuiz(0, this, 'ok')">10次以上，严重影响生活</button>
+          <button class="quiz-option" onclick="selectQuiz(0, this, 'good')">部分女性会呕吐到无法站立，甚至需要住院</button>
+        </div>
+        <div class="quiz-reveal" id="qreveal-0">
+          <strong>答案：都有可能，但通常被严重低估。</strong><br><br>
+          约 0.5–2% 的孕妇会发展为妊娠剧吐，一天呕吐超过30次，脱水、无法进食。即使是"普通"孕吐，也可能让一个人在头三个月完全无法正常工作生活。<br><br>
+          <em>她不是"有点不舒服"。她的身体正在被彻底改变。</em>
+        </div>
+        <button class="quiz-next-btn" id="qnext-0" onclick="nextQuiz(1)" style="display:none">继续 →</button>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-card" id="qcard-1">
+        <p class="quiz-question">分娩疼痛被医学量表评估为多少级？（满分10级）</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuiz(1, this, 'bad')">6–7级，比较痛</button>
+          <button class="quiz-option" onclick="selectQuiz(1, this, 'ok')">8–9级，非常痛</button>
+          <button class="quiz-option" onclick="selectQuiz(1, this, 'good')">多数在8–10级，部分达到可想象的极限</button>
+          <button class="quiz-option" onclick="selectQuiz(1, this, 'bad')">没那么高，有药物可以完全缓解</button>
+        </div>
+        <div class="quiz-reveal" id="qreveal-1">
+          <strong>很多女性描述分娩疼痛为"生命中最剧烈的疼痛"。</strong><br><br>
+          医学上评为8–10级是常见的。无痛分娩有助于缓解，但并非所有人都能用、都有效。还有可能发生会阴撕裂、侧切，带来手术级别的疼痛和漫长恢复。<br><br>
+          <em>她不是"忍一忍就过去了"。这是她的身体在边界上挣扎。</em>
+        </div>
+        <button class="quiz-next-btn" id="qnext-1" onclick="nextQuiz(2)" style="display:none">继续 →</button>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-card" id="qcard-2">
+        <p class="quiz-question">产后抑郁影响大约多少比例的新妈妈？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuiz(2, this, 'bad')">很少，大部分人都挺好</button>
+          <button class="quiz-option" onclick="selectQuiz(2, this, 'bad')">约5%，算是少见</button>
+          <button class="quiz-option" onclick="selectQuiz(2, this, 'ok')">约15%，有一定比例</button>
+          <button class="quiz-option" onclick="selectQuiz(2, this, 'good')">10–20%，而且更轻微的情绪困境更广泛</button>
+        </div>
+        <div class="quiz-reveal" id="qreveal-2">
+          <strong>产后抑郁的发生率约为10–15%，更广泛的产后情绪困扰影响约50–80%的新妈妈。</strong><br><br>
+          这不是"矫情"，不是"不爱孩子"，不是性格问题。是激素剧变、睡眠剥夺、角色转变、身体创伤多重叠加的生理与心理反应。<br><br>
+          <em>这时候，她最需要的不是建议，而是你看见她，并且不评判她。</em>
+        </div>
+        <button class="quiz-next-btn" id="qnext-2" onclick="nextQuiz(3)" style="display:none">继续 →</button>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-card" id="qcard-3">
+        <p class="quiz-question">一个新生儿平均每天哭泣/需要安抚的时间大约是多少？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuiz(3, this, 'bad')">1–2小时，基本可以应付</button>
+          <button class="quiz-option" onclick="selectQuiz(3, this, 'ok')">2–4小时，挺多的</button>
+          <button class="quiz-option" onclick="selectQuiz(3, this, 'good')">最高峰时每天可达6小时，夜间每2–3小时一次</button>
+          <button class="quiz-option" onclick="selectQuiz(3, this, 'bad')">不多，孩子大部分时间在睡</button>
+        </div>
+        <div class="quiz-reveal" id="qreveal-3">
+          <strong>新生儿3–6周时哭泣高峰，每天可达5–6小时。夜间哺乳每2–3小时一次，意味着：没有一个完整的睡眠周期。</strong><br><br>
+          这种睡眠剥夺在医学研究中类似于轻度酷刑。在这种状态下，很难保持情绪稳定、做出理性判断、感到被爱。<br><br>
+          <em>半夜，如果是她一个人在应对，她不只是"累"。她在一个人扛住一座山。</em>
+        </div>
+        <button class="quiz-next-btn" id="qnext-3" onclick="nextQuiz(4)" style="display:none">继续 →</button>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-card" id="qcard-4">
+        <p class="quiz-question">如果你只能做一件事来支持产后的伴侣，最重要的是什么？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="selectQuiz(4, this, 'ok')">多鼓励她、说正能量</button>
+          <button class="quiz-option" onclick="selectQuiz(4, this, 'ok')">帮她问妈妈/婆婆的建议</button>
+          <button class="quiz-option" onclick="selectQuiz(4, this, 'good')">让她睡一觉——真正连续的、不被打断的睡眠</button>
+          <button class="quiz-option" onclick="selectQuiz(4, this, 'bad')">帮她制定育儿计划表</button>
+        </div>
+        <div class="quiz-reveal" id="qreveal-4">
+          <strong>让她睡觉。这不是小事，这是最迫切的生理需求。</strong><br><br>
+          产后的妈妈处于极度睡眠剥夺的状态。鼓励的话有时反而是压力。最有效的支持，是"我来看孩子，你去睡"，然后真的做到。<br><br>
+          <em>爱不只是一个承诺。爱是在凌晨两点接过孩子，让她睡着。</em>
+        </div>
+        <button class="quiz-next-btn" id="qnext-4" onclick="showQuizResult()" style="display:none">看结果 →</button>
+      </div>
+
+      <!-- Result -->
+      <div class="quiz-result" id="quiz-result">
+        <p style="font-size:2.2rem;margin-bottom:18px;color:var(--charcoal);letter-spacing:-0.03em">你看见了吗？</p>
+        <h3>这些，只是冰山一角。</h3>
+        <p>
+          生育不是一次大手术，不是一个里程碑。<br>
+          它是一段漫长的、身体与心理的巨大经历。<br><br>
+          你不需要了解一切才能开口说"我想要孩子"。<br>
+          但你应该先看见，她将要承担什么。
+        </p>
+        <button class="btn-primary" onclick="scrollToChapter(2)">继续，去那些真正重要的问题 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 1: Before Deciding ─── -->
+<section id="chapter-1" data-chapter="2">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.1</div>
+    <h2 class="chapter-title reveal">在说出"我想要孩子"之前</h2>
+    <p class="chapter-intro reveal">
+      这些不是障碍，是地图。<br>
+      两个人需要站在同一幅地图前，才能走向同一个方向。
+    </p>
+
+    <div class="topic-grid reveal stagger">
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#E1F5EE">🌱</div>
+          <div>
+            <div class="topic-name">你们为什么想要孩子？</div>
+            <div class="topic-sub">动机比你想象的更重要</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>每一个人想要孩子的理由都不一样，而这些理由会决定你们在未来无数困难时刻如何做选择。</p>
+          <div class="highlight">是因为你们真的想成为父母，还是因为年龄、父母催、朋友都生了？</div>
+          <p>没有正确答案。但如果是后者，建议先停下来想一想：那些压力，是你们真实意愿的一部分吗？</p>
+          <p>孩子不是生命的"必选项"，也不是"证明爱情"的方式。它是一个独立的生命，需要两个真正准备好的人。</p>
+        </div>
+      </div>
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#FBEAF0">💬</div>
+          <div>
+            <div class="topic-name">你们聊过育儿分工吗？</div>
+            <div class="topic-sub">说"平分"容易，做到很难</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>很多伴侣在孩子出生前都觉得"我们会一起分担"，但现实中，大量家庭在孩子出生后迅速滑入传统分工——妈妈负责孩子，爸爸负责工作。</p>
+          <div class="highlight">谁来处理夜间哭闹？谁减少工作时间？谁在孩子发烧时请假？</div>
+          <p>这些问题没有标准答案，但需要在现实发生之前讨论和对齐。没有提前对齐的分工，是产后冲突的最大来源之一。</p>
+        </div>
+      </div>
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#EEEDFE">💰</div>
+          <div>
+            <div class="topic-name">你们算过数字吗？</div>
+            <div class="topic-sub">财务真实性 vs 理想化想象</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>一个孩子从出生到18岁的基础养育成本，在中国城市中保守估计约 50–200万元，视城市和期望而定。</p>
+
+          <!-- 成本分解可视化 -->
+          <div class="cost-viz" id="cost-viz">
+            <div class="cost-bar-row">
+              <span class="cost-bar-label">0–3岁</span>
+              <div class="cost-bar-track"><div class="cost-bar-fill" data-width="55" style="background:linear-gradient(90deg,#4A42B0,#7A74D0)"></div></div>
+              <span class="cost-bar-amount">~28万</span>
+            </div>
+            <div class="cost-bar-row">
+              <span class="cost-bar-label">学前阶段</span>
+              <div class="cost-bar-track"><div class="cost-bar-fill" data-width="35" style="background:linear-gradient(90deg,#4A42B0,#7A74D0)"></div></div>
+              <span class="cost-bar-amount">~18万</span>
+            </div>
+            <div class="cost-bar-row">
+              <span class="cost-bar-label">义务教育</span>
+              <div class="cost-bar-track"><div class="cost-bar-fill" data-width="70" style="background:linear-gradient(90deg,#4A42B0,#7A74D0)"></div></div>
+              <span class="cost-bar-amount">~36万</span>
+            </div>
+            <div class="cost-bar-row">
+              <span class="cost-bar-label">高中+大学</span>
+              <div class="cost-bar-track"><div class="cost-bar-fill" data-width="90" style="background:linear-gradient(90deg,#4A42B0,#7A74D0)"></div></div>
+              <span class="cost-bar-amount">~48万</span>
+            </div>
+          </div>
+
+          <p style="margin-top:8px">如果其中一方需要暂停或减少工作，收入减少的同时支出增加，这种压力会渗透到关系的每一个角落。</p>
+        </div>
+      </div>
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#FAECE7">🧭</div>
+          <div>
+            <div class="topic-name">你们的教育理念一致吗？</div>
+            <div class="topic-sub">这是一个长期协作项目</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>你们对"好的童年"的想象一样吗？对规矩、自由、学习、表达的态度是否对齐？对学区房、兴趣班、是否"卷"有共识吗？</p>
+          <div class="highlight">很多夫妻直到孩子4、5岁才发现彼此有根本不同的教育理念，而那时的争吵代价更大。</div>
+          <p>早点聊，哪怕只是聊出"我们现在还不知道"，也是一种诚实的准备。</p>
+        </div>
+      </div>
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#EAF3DE">🫂</div>
+          <div>
+            <div class="topic-name">你们现在的关系足够稳固吗？</div>
+            <div class="topic-sub">孩子不会修复一段关系</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>孩子的到来不会改善一段脆弱的关系——在大多数情况下，它会放大已有的裂缝。</p>
+          <div class="highlight">研究显示，多数伴侣在孩子出生后第一年的关系满意度下降。压力、睡眠剥夺、角色变化、经济压力会同时袭来。</div>
+          <p>一段关系需要先有足够的信任、沟通和韧性，才能共同承受这场变化。</p>
+        </div>
+      </div>
+
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-header">
+          <div class="topic-icon" style="background:#FAF0D8">⏰</div>
+          <div>
+            <div class="topic-name">你愿意失去什么？</div>
+            <div class="topic-sub">这是一个真实的问题</div>
+          </div>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-body">
+          <p>成为父母，意味着很多事情的终结：某种程度的自由、安静的夜晚、随时出发的旅行、两个人世界的亲密感、对自己时间的掌控。</p>
+          <div class="highlight">这不是"生了孩子就不快乐"，而是：你们需要对这些变化有真实的心理准备。</div>
+          <p>生育是一种给予，给出的是你们生命的一部分时间、精力、空间和自我。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-divider" style="margin-top:48px"></div>
+    <p class="reveal" style="font-size:0.85rem;color:var(--muted);text-align:center;line-height:1.9">
+      这些问题，不需要一次全部回答。<br>
+      但它们值得，认真地，被两个人说出来。
+    </p>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 2: Preparation ─── -->
+<section id="chapter-2" data-chapter="3">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.2</div>
+    <h2 class="chapter-title reveal">如果你们决定准备了</h2>
+    <p class="chapter-intro reveal">
+      准备，不只是"开始尝试"。<br>
+      它是在身体、心理、财务、关系上，提前为那段旅程做好基础。
+    </p>
+
+    <div class="prep-tabs reveal">
+      <button class="prep-tab active" onclick="switchTab('together', event)">两人一起</button>
+      <button class="prep-tab" onclick="switchTab('her', event)">她需要做的</button>
+      <button class="prep-tab" onclick="switchTab('him', event)">你可以做的</button>
+    </div>
+
+    <div class="prep-content active" id="prep-together">
+      <div class="prep-list stagger visible">
+        <div class="prep-item">
+          <div class="prep-num">1</div>
+          <div class="prep-text">
+            <h4>双方孕前检查</h4>
+            <p>不只是女方。男方精液分析、精子质量、基础健康指标同样重要。很多生育问题来自双方，提前了解可以避免走弯路。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">2</div>
+          <div class="prep-text">
+            <h4>建立备孕期的生活节律</h4>
+            <p>两人同步戒烟限酒、规律作息、均衡饮食。不只是她一个人在努力——如果你不改变，她的压力会更大，也更孤独。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">3</div>
+          <div class="prep-text">
+            <h4>讨论并记录你们的期望与边界</h4>
+            <p>比如：分娩方式的偏好、是否请月嫂、是否接受父母帮忙、如何处理工作变化。提前说出来，比产后在激烈状态下争论要好得多。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">4</div>
+          <div class="prep-text">
+            <h4>财务储备与应急计划</h4>
+            <p>建议孕前有至少6–12个月的生活储备，以应对其中一方暂时减少工作的情况。提前了解医疗报销、生育保险政策。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prep-content" id="prep-her">
+      <div class="prep-list">
+        <div class="prep-item">
+          <div class="prep-num">1</div>
+          <div class="prep-text">
+            <h4>孕前3个月开始补充叶酸</h4>
+            <p>叶酸对神经管发育至关重要，需要在怀孕前就开始，不是怀孕后才补。建议咨询医生获取适合个人的剂量。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">2</div>
+          <div class="prep-text">
+            <h4>妇科全面检查</h4>
+            <p>包括甲状腺功能、宫颈检查、激素水平、传染病筛查等。一些问题提前发现可以在备孕阶段处理，避免孕期风险。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">3</div>
+          <div class="prep-text">
+            <h4>了解自己的月经周期与排卵规律</h4>
+            <p>了解自己的身体不只是为了备孕效率，也是对自身健康的基本认知。记录周期、使用排卵试纸可以提供参考。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">4</div>
+          <div class="prep-text">
+            <h4>心理准备与情绪探索</h4>
+            <p>如果对生育有强烈的焦虑或恐惧，这是值得认真对待的信号。和伴侣坦诚沟通，必要时寻求心理咨询，比带着未处理的焦虑进入孕期要好得多。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prep-content" id="prep-him">
+      <div class="prep-list">
+        <div class="prep-item">
+          <div class="prep-num">1</div>
+          <div class="prep-text">
+            <h4>学习孕期基础知识</h4>
+            <p>孕期三个阶段分别会发生什么？常见孕期不适有哪些？哪些情况需要立即就医？你了解得越多，你的陪伴才越有效，而不是一脸茫然。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">2</div>
+          <div class="prep-text">
+            <h4>改善精子质量——可以做到的</h4>
+            <p>男性精子质量受生活方式影响显著。以下因素3个月内可明显改善：</p>
+            <!-- 精子质量因素可视化 -->
+            <div class="sperm-factors" id="sperm-factors">
+              <div class="factor-row">
+                <span class="factor-label">戒烟</span>
+                <div class="factor-scale"><div class="factor-fill" data-width="80" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+              </div>
+              <div class="factor-row">
+                <span class="factor-label">限制饮酒</span>
+                <div class="factor-scale"><div class="factor-fill" data-width="65" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+              </div>
+              <div class="factor-row">
+                <span class="factor-label">避免高温</span>
+                <div class="factor-scale"><div class="factor-fill" data-width="70" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+              </div>
+              <div class="factor-row">
+                <span class="factor-label">规律运动</span>
+                <div class="factor-scale"><div class="factor-fill" data-width="55" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+              </div>
+              <div class="factor-row">
+                <span class="factor-label">减少压力</span>
+                <div class="factor-scale"><div class="factor-fill" data-width="45" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">3</div>
+          <div class="prep-text">
+            <h4>主动增加家务承担比例</h4>
+            <p>在备孕阶段开始重新分配家务，不要等孕期再调整。这需要时间建立习惯，也让她知道：你承担的是真实的责任，不是临时表演。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">4</div>
+          <div class="prep-text">
+            <h4>学习如何情绪陪伴</h4>
+            <p>孕期女性的情绪变化非常真实，激素、身体变化、对未来的焦虑都会交织在一起。"我不知道该怎么说，但我在这里"比任何建议都更有力量。</p>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-num">5</div>
+          <div class="prep-text">
+            <h4>提前讨论陪产意愿</h4>
+            <p>陪产不只是"站在旁边"。了解分娩过程、知道你的角色、学习拉玛泽呼吸法或导乐知识——你的准备程度，会直接影响她在分娩中的安全感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 3: Timeline ─── -->
+<section id="chapter-3" data-chapter="4">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.3</div>
+    <h2 class="chapter-title reveal">十个月，一场旅程</h2>
+    <p class="chapter-intro reveal">
+      不是"怀孕了，然后生了"。<br>
+      是四十周，每一周都在发生的真实变化。
+    </p>
+
+    <div class="reveal">
+      <div class="phase-tabs">
+        <div class="phase-tab active" onclick="showPhase('early', this)">早期 0–12周</div>
+        <div class="phase-tab" onclick="showPhase('mid', this)">中期 13–28周</div>
+        <div class="phase-tab" onclick="showPhase('late', this)">晚期 29–40周</div>
+      </div>
+
+      <div id="phase-early">
+        <div class="timeline-track">
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 4–6 周</div>
+              <div class="week-title">第一次感受到"不一样了"</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>乳房胀痛，轻微恶心开始出现。极度疲惫——不是"有点累"，是倒头就睡的疲劳。激素 hCG 开始快速上升。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>兴奋与恐惧同时存在。身体变化带来真实感，同时也带来焦虑。很多人这时候还不告诉任何人。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>不要说"你怎么又困了"。主动承担晚饭、家务。如果她不想说出去，尊重她的节奏。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能同时感到喜悦和"我真的准备好了吗"的恐慌。那个"没准备好"的感觉，她可能不敢说——怕让你失望，或者怕被认为不够爱孩子。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 6–10 周</div>
+              <div class="week-title">孕吐高峰</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>孕吐可能在任何时候发生，不只是早晨。气味变得极度敏感，连平时喜欢的食物也可能引发恶心。体重可能下降。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>"为什么怀孕这么难受"的困惑与自责。有些人会觉得自己不够"坚强"，但这完全是生理反应。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>不要进厨房做味道重的食物。准备小零食（苏打饼干）在她醒来前放在床头。陪她去第一次产检。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能在某一刻想过"我后悔了"或"这太难了"。这种想法会让她充满罪恶感。她不是真的后悔，她只是在极端不舒服中挣扎——她需要被接住，不被评判。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 8–12 周</div>
+              <div class="week-title">第一次产检</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">发生什么</div>
+                <p>超声波确认心跳。这一刻通常是怀孕过程中情绪最复杂的时刻之一——实感突然来临。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>听到心跳可能让人哭出来。也可能因为已经太累太难受而情绪复杂。两种反应都正常。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>陪她去。不是"送她去"，是陪着，一起在那里。拍下那个画面。记住医生说的话，因为她可能记不住。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能在诊室里哭，不是因为感动，而是因为那一刻意识到：这是真的了，回不去了。那种"不知道自己准备好没有"的感觉，在听到心跳的一秒钟里急剧放大。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="timeline-scroll-hint">← 左右滑动探索更多 →</p>
+      </div>
+
+      <div id="phase-mid" style="display:none">
+        <div class="timeline-track">
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 13–16 周</div>
+              <div class="week-title">相对平稳的开始</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>孕吐通常开始减轻。腹部开始隆起。能量有所恢复，但体型变化也开始让人察觉——衣服穿不上了。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>身体形象变化可能带来复杂情绪——她知道这是"应该的"，但情绪上不一定能立刻接受。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>不要用任何表情回应她的体型变化。去和她一起买孕期衣服，让这件事不显得孤独。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能偷偷害怕：你是否还会觉得她有魅力。身体在改变，她不知道你如何看待这件事。主动的、真实的爱意表达，在这个阶段比你想象的重要很多。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 18–22 周</div>
+              <div class="week-title">第一次感受到胎动</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">发生什么</div>
+                <p>胎儿第一次动。这通常是最奇妙的体验之一，也是最私密的——只有她能感受到，而你还感受不到。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>可能是喜悦，可能是震惊，可能是两者混合的"这个小东西真的在里面"的震撼感。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>等待、耐心。当她说"快来，他在动！"的时候——放下手机，在那里。不要表演感动，只是真正在场。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能害怕自己成为"只是妈妈"——失去自我，失去你眼中作为伴侣的位置。这种焦虑在孕中期开始变得真实。她需要你仍然把她当伴侣对待，而不只是孕妇。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 24–28 周</div>
+              <div class="week-title">身体开始"变重"</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>腰痛、耻骨疼痛开始。睡眠变难——肚子大了，翻身、找舒适姿势都需要努力。脚踝可能开始水肿。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">产检项目</div>
+                <p>糖耐量检测（口服葡萄糖，可能非常难受）、大排畸超声。结果等待期可能有很多焦虑。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>帮她买孕妇枕。陪她去每一次产检（如果工作允许）。不要催她"多走走"，她每一步都比你想象的更耗力。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能在某些夜晚完全睡不着，独自躺在那里，不知道该说什么。她不一定需要你"解决"，有时候只是需要你醒着，陪着她一起不睡。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="timeline-scroll-hint">← 左右滑动探索更多 →</p>
+      </div>
+
+      <div id="phase-late" style="display:none">
+        <div class="timeline-track">
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 30–34 周</div>
+              <div class="week-title">身体进入最后冲刺</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>肚子压迫膀胱，频繁如厕。胃被顶起，每次吃饭只能吃一点点。呼吸可能变得困难。夜间真正的睡眠几乎不可能。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>对分娩的恐惧开始具体化。同时开始想象"孩子出来以后"，焦虑与期待并存。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>一起准备待产包。了解她选择的分娩方式，了解陪产时你的角色。开始减少你的应酬，稳定在家。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她脑子里可能在反复想分娩的过程——每一种可能的疼痛、每一个可能出错的细节。她不一定说出来，因为不想让你担心，或者怕听到"没事的"这种无力的安慰。她需要你知道：这很可怕，我知道，我会在。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-card">
+            <div class="week-header">
+              <div class="week-num">第 36–40 周</div>
+              <div class="week-title">等待的漫长</div>
+            </div>
+            <div class="week-body">
+              <div class="week-section">
+                <div class="week-section-title">她的身体</div>
+                <p>胎头下降，走路变得艰难。假性宫缩开始增多。随时可能开始真实临产。</p>
+              </div>
+              <div class="week-section">
+                <div class="week-section-title">她可能的感受</div>
+                <p>一种说不清的等待感。害怕，又想快点结束。有时候一个人坐着会突然哭，说不清为什么。</p>
+              </div>
+              <div class="week-action">
+                <strong>你可以做的：</strong>手机保持开机，随时能接到她的电话。知道医院路线、停车位。把待产包放在门口。最重要的是：让她知道你随时都在。
+              </div>
+              <div class="week-hidden" onclick="revealHidden(this)">
+                <span class="hint">她很难说出口的是… 点击查看</span>
+                <span class="reveal-text">她可能在这个时候格外需要听到：无论发生什么，你都不会走。不是"孩子出来就好了"，而是"不管多难，我们一起"。这句话，现在说出来，比任何时候都更真实。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="timeline-scroll-hint">← 左右滑动探索更多 →</p>
+      </div>
+    </div>
+
+    <!-- Scenario -->
+    <div class="scenario-box reveal" style="margin-top:52px">
+      <div class="scenario-header">
+        <h3>情境模拟：如果是你</h3>
+        <p>没有对错，只是看一看不同选择的后果。</p>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-question">孕期第8周，她因为孕吐已经三天没睡好。今晚你回家，发现她又在卫生间呕吐。你……</p>
+        <div class="scenario-choices" id="sc-choices">
+          <button class="scenario-choice" onclick="showScenario('bad')">进去问：你还好吗？要不要去医院？</button>
+          <button class="scenario-choice" onclick="showScenario('ok')">站在门口等，等她出来再问</button>
+          <button class="scenario-choice" onclick="showScenario('good')">先拿温水和毛巾放在门口，轻声说：我在外面，你慢慢来</button>
+          <button class="scenario-choice" onclick="showScenario('bad2')">去客厅等，不打扰她</button>
+        </div>
+        <div class="scenario-feedback" id="sc-feedback"></div>
+        <button class="scenario-reset" id="sc-reset" onclick="resetScenario()" style="display:none">↩ 再想一遍</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 4: Truth ─── -->
+<section id="chapter-4" data-chapter="5">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.4</div>
+    <h2 class="chapter-title reveal">她真正经历了什么</h2>
+    <p class="chapter-intro reveal">
+      这一章，没有柔化的表达。<br>
+      因为她的经历，值得被真实地看见。
+    </p>
+
+    <!-- Animated stats -->
+    <div class="truth-stats reveal stagger" id="truth-stats">
+      <div class="stat-card">
+        <div class="stat-num" data-target="9.2" data-suffix="">9.2</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="92" style="background:linear-gradient(90deg,#C44E78,#E8809F)"></div></div>
+        <div class="stat-desc">分娩疼痛均值（满分10分）<br>持续数小时到数十小时</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="85" data-suffix="%">85%</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="85" style="background:linear-gradient(90deg,#D04E28,#E8855A)"></div></div>
+        <div class="stat-desc">阴道分娩发生会阴撕裂<br>或需要侧切</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="15" data-suffix="%">15%</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="15" style="background:linear-gradient(90deg,#4A42B0,#7A74D0)"></div></div>
+        <div class="stat-desc">新妈妈经历产后抑郁<br>更多人有情绪困扰</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="6" data-suffix="周+">6周+</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="60" style="background:linear-gradient(90deg,#1D9E75,#5BC4A0)"></div></div>
+        <div class="stat-desc">自然分娩初步恢复时间<br>剖腹产需要更长</div>
+      </div>
+    </div>
+
+    <!-- Pain Comparison Visualization -->
+    <div class="pain-section reveal" id="pain-section">
+      <div class="pain-title">疼痛量表对比 — 医学研究数据</div>
+
+      <div class="pain-comparison">
+        <div class="pain-item">
+          <div class="pain-item-name">普通头痛</div>
+          <div class="pain-item-bar"><div class="pain-item-fill" data-width="30" style="background:linear-gradient(90deg,#4A42B0,rgba(74,66,176,0.5))"></div></div>
+          <div class="pain-item-score">3 / 10</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-item-name">骨折</div>
+          <div class="pain-item-bar"><div class="pain-item-fill" data-width="70" style="background:linear-gradient(90deg,#D04E28,rgba(208,78,40,0.5))"></div></div>
+          <div class="pain-item-score">7 / 10</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-item-name">肾结石</div>
+          <div class="pain-item-bar"><div class="pain-item-fill" data-width="90" style="background:linear-gradient(90deg,#C44E78,rgba(196,78,120,0.5))"></div></div>
+          <div class="pain-item-score">9 / 10</div>
+        </div>
+        <div class="pain-item" style="border-color:rgba(200,168,75,0.2);background:rgba(200,168,75,0.06)">
+          <div class="pain-item-name" style="color:rgba(200,168,75,0.8)">分娩疼痛</div>
+          <div class="pain-item-bar"><div class="pain-item-fill" data-width="95" style="background:linear-gradient(90deg,rgba(200,168,75,0.9),rgba(200,168,75,0.4))"></div></div>
+          <div class="pain-item-score" style="color:rgba(200,168,75,0.6)">8–10 / 10 · 持续数小时</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep deprivation visualization -->
+    <div class="sleep-viz reveal" id="sleep-viz">
+      <div class="sleep-title">新生儿第一个月 · 24小时时间分布</div>
+      <div class="sleep-timeline" id="sleep-timeline"></div>
+      <div class="sleep-legend">
+        <div class="sleep-legend-item">
+          <div class="sleep-legend-dot" style="background:rgba(74,66,176,0.6)"></div>
+          婴儿哭泣/需要安抚
+        </div>
+        <div class="sleep-legend-item">
+          <div class="sleep-legend-dot" style="background:rgba(29,158,117,0.5)"></div>
+          哺乳
+        </div>
+        <div class="sleep-legend-item">
+          <div class="sleep-legend-dot" style="background:rgba(255,255,255,0.08)"></div>
+          可能的休息（常被打断）
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.25);margin-top:14px;line-height:1.65">
+        在这种睡眠模式下，连续深度睡眠几乎不可能。<br>
+        医学研究将这种程度的睡眠剥夺与轻度认知损伤相当。
+      </p>
+    </div>
+
+    <!-- Truth items -->
+    <div class="truth-scroll-items reveal">
+
+      <div class="truth-item">
+        <div class="truth-side">
+          <div class="truth-label">分娩：真实的身体经历</div>
+          <div class="truth-text">
+            医学上用0–10分的疼痛量表评估。肾结石发作约为9分。分娩疼痛通常被评为8–10分，且持续数小时到数十小时，没有暂停。<br><br>
+            约85%的阴道分娩会发生不同程度的会阴撕裂，或需要侧切手术，缝合后愈合需要数周。
+          </div>
+        </div>
+        <div class="truth-side">
+          <div class="truth-action">
+            <strong>这时候，你在场意味着：</strong>
+            握着她的手，不说话，不问"还好吗"。仅仅是不离开。她不需要你解决疼痛，她需要知道她不是一个人。
+          </div>
+        </div>
+      </div>
+
+      <div class="truth-item">
+        <div class="truth-side">
+          <div class="truth-label">产后：身体的代价</div>
+          <div class="truth-text">
+            阴道分娩后，会阴撕裂或侧切伤口需要数周愈合。剖腹产是腹部大手术，切开7层组织，术后数月内仍有限制。漏尿可能在产后持续很长时间。这些，在任何育儿书里都写得很少。
+          </div>
+        </div>
+        <div class="truth-side">
+          <div class="truth-action">
+            <strong>这时候，你在场意味着：</strong>
+            主动接管家务，不让她弯腰、提重物。如果她上厕所都需要很久，不要催。这是真实的恢复，不是"矫情"。
+          </div>
+        </div>
+      </div>
+
+      <div class="truth-item">
+        <div class="truth-side">
+          <div class="truth-label">产后抑郁：它比你想象的真实</div>
+          <div class="truth-text">
+            产后抑郁不是"心情不好"，是医学诊断。症状包括：持续悲伤、无法感受对孩子的爱、自我怀疑、极度恐惧、甚至出现伤害自己的念头。这不是性格问题，是激素与神经系统的真实反应。
+          </div>
+        </div>
+        <div class="truth-side">
+          <div class="truth-action">
+            <strong>这时候，你在场意味着：</strong>
+            不评判，不说"你应该高兴，孩子多好啊"。主动观察她的状态变化，及时建议专业支持。让她知道：感到崩溃，不代表她是坏妈妈。
+          </div>
+        </div>
+      </div>
+
+      <div class="truth-item">
+        <div class="truth-side">
+          <div class="truth-label">那些她说不出口的</div>
+          <div class="truth-text">
+            很多女性在产后会感到：极度孤独（即使你就在旁边）。觉得自己消失了，只剩下"妈妈"这个角色。觉得你不理解。觉得开口就是"矫情"。觉得说出来也没用。
+          </div>
+        </div>
+        <div class="truth-side">
+          <div class="truth-action">
+            <strong>这时候，你在场意味着：</strong>
+            主动问："你今天感觉怎么样？不是问孩子，是问你。" 然后认真听，不打断，不给建议，除非她要。有时候"我听到了"，是最重的三个字。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHAPTER 5: Closing ─── -->
+<section id="chapter-5" data-chapter="6">
+  <div class="container">
+    <div class="chapter-label reveal">Ch.5</div>
+    <h2 class="chapter-title reveal">现在，你知道了什么</h2>
+    <p class="chapter-intro reveal">
+      不是测试，不是答题。<br>
+      只是一个空间，让你把看见的，写下来。
+    </p>
+
+    <div class="letter-box reveal">
+      <p class="letter-prompt">写给她，或者写给未来的自己</p>
+
+      <div class="letter-starters">
+        <div class="letter-starter">
+          <span class="starter-label">我以前不知道……</span>
+          <textarea class="starter-input" placeholder="比如：生育对她的身体意味着什么" rows="2"></textarea>
+        </div>
+        <div class="letter-starter">
+          <span class="starter-label">我现在理解了……</span>
+          <textarea class="starter-input" placeholder="比如：为什么她会有那些恐惧和顾虑" rows="2"></textarea>
+        </div>
+        <div class="letter-starter">
+          <span class="starter-label">我愿意承担……</span>
+          <textarea class="starter-input" placeholder="比如：夜间照顾孩子，认真学习育儿知识" rows="2"></textarea>
+        </div>
+        <div class="letter-starter">
+          <span class="starter-label">我想对她说……</span>
+          <textarea class="starter-input" placeholder="就算只是一句话" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="letter-actions">
+        <button class="btn-primary" onclick="copyLetter()">复制这封信</button>
+        <button class="btn-secondary" onclick="saveLetter()">保存到本地</button>
+      </div>
+    </div>
+
+    <div class="closing-line reveal">
+      爱不是一句"我会陪你"。<br>
+      <strong>
+        而是提前理解你将经历什么，<br>并真正参与其中。
+      </strong>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── Final Manifesto Page ─── -->
+<section id="manifesto" style="
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--midnight);
+  position: relative;
+  overflow: hidden;
+">
+  <!-- Background glow -->
+  <div style="
+    position:absolute;
+    width:600px; height:600px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.06) 0%, transparent 70%);
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+  "></div>
+  <!-- Faint top line -->
+  <div style="
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:1px; height:80px;
+    background: linear-gradient(to bottom, transparent, rgba(200,168,75,0.25));
+  "></div>
+  <!-- Faint bottom line -->
+  <div style="
+    position:absolute;
+    bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:1px; height:80px;
+    background: linear-gradient(to top, transparent, rgba(200,168,75,0.25));
+  "></div>
+
+  <div style="
+    max-width: 640px;
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  ">
+    <p class="manifesto-line reveal" id="mline1" style="
+      font-size: clamp(0.88rem, 2vw, 1rem);
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.12em;
+      line-height: 2.0;
+      margin-bottom: 2.8em;
+      font-weight: 300;
+    ">
+      生育不应该是一个人向另一个人提出的要求。<br>
+      它应该是两个人共同面对的群山。
+    </p>
+
+    <div class="manifesto-divider reveal" id="mline2" style="
+      width: 32px;
+      height: 1px;
+      background: rgba(200,168,75,0.4);
+      margin: 0 auto 2.8em;
+    "></div>
+
+    <p class="manifesto-line reveal" id="mline3" style="
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.04em;
+      line-height: 2.0;
+      font-weight: 300;
+    ">
+      如果决定生养，<br>
+      一个孩子应该成为<br>
+      <em style="
+        font-style: normal;
+        color: var(--gold);
+        font-weight: 400;
+        letter-spacing: 0.06em;
+      ">两个人共同的奖赏，</em><br>
+      而不是某一方的牺牲。
+    </p>
+  </div>
+</section>
+
+<script>
+// ─── Hero Particle Canvas ───
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function createParticle() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.2,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18,
+      alpha: Math.random() * 0.5 + 0.1,
+      dalpha: (Math.random() - 0.5) * 0.004
+    };
+  }
+
+  function init() {
+    resize();
+    particles = [];
+    const count = Math.min(Math.floor(W * H / 8000), 120);
+    for(let i = 0; i < count; i++) particles.push(createParticle());
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.alpha += p.dalpha;
+      if(p.alpha <= 0.05) p.dalpha = Math.abs(p.dalpha);
+      if(p.alpha >= 0.65) p.dalpha = -Math.abs(p.dalpha);
+      if(p.x < 0) p.x = W; if(p.x > W) p.x = 0;
+      if(p.y < 0) p.y = H; if(p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,168,75,${p.alpha})`;
+      ctx.fill();
+    });
+    animId = requestAnimationFrame(draw);
+  }
+
+  init();
+  draw();
+  window.addEventListener('resize', init);
+})();
+
+// ─── Cursor glow ───
+const cursorGlow = document.getElementById('cursor-glow');
+let cursorVisible = false;
+document.addEventListener('mousemove', e => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+  if(!cursorVisible) {
+    cursorVisible = true;
+    cursorGlow.style.opacity = '1';
+  }
+});
+
+function updateCursorGlow() {
+  const hero = document.getElementById('hero');
+  const ch4 = document.getElementById('chapter-4');
+  const heroRect = hero.getBoundingClientRect();
+  const ch4Rect = ch4.getBoundingClientRect();
+  if(heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+    cursorGlow.style.background = 'radial-gradient(circle, rgba(200,168,75,0.04) 0%, transparent 60%)';
+  } else if(ch4Rect.bottom > 0 && ch4Rect.top < window.innerHeight) {
+    cursorGlow.style.background = 'radial-gradient(circle, rgba(196,78,120,0.04) 0%, transparent 60%)';
+  } else {
+    cursorGlow.style.background = 'radial-gradient(circle, rgba(29,158,117,0.04) 0%, transparent 60%)';
+  }
+}
+
+// ─── Progress Bar ───
+function updateProgress() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+// ─── Chapter Nav ───
+const chapters = ['hero','chapter-0','chapter-1','chapter-2','chapter-3','chapter-4','chapter-5','manifesto'];
+const dots = document.querySelectorAll('.nav-dot');
+
+function scrollToChapter(n) {
+  const el = document.getElementById(chapters[n]);
+  if(el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateNav() {
+  const mid = window.scrollY + window.innerHeight / 2;
+  let active = 0;
+  chapters.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(el && el.offsetTop <= mid) active = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  updateCursorGlow();
+}
+
+// ─── Scroll Reveal ───
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Trigger data animations when element enters view
+      triggerDataViz(e.target);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  updateProgress();
+  updateNav();
+});
+
+// ─── Data Viz Triggers ───
+function triggerDataViz(el) {
+  // Ring meters
+  if(el.id === 'rings-section' || el.closest('#rings-section')) {
+    animateRings();
+  }
+
+  // Stat cards
+  if(el.id === 'truth-stats' || el.classList.contains('truth-stats')) {
+    setTimeout(() => {
+      el.querySelectorAll('.stat-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }, 300);
+  }
+
+  // Pain comparison
+  if(el.id === 'pain-section' || el.classList.contains('pain-section')) {
+    setTimeout(() => {
+      el.querySelectorAll('.pain-item-fill').forEach((fill, i) => {
+        setTimeout(() => {
+          fill.style.width = fill.dataset.width + '%';
+        }, i * 150);
+      });
+    }, 200);
+  }
+
+  // Sleep viz
+  if(el.id === 'sleep-viz') buildSleepViz();
+
+  // Cost viz
+  if(el.id === 'cost-viz' || el.closest && el.closest('#cost-viz')) {
+    animateCostViz();
+  }
+
+  // Sperm factors
+  if(el.id === 'sperm-factors' || (el.closest && el.closest('#sperm-factors'))) {
+    animateSpermFactors();
+  }
+}
+
+// ─── Ring Meters ───
+function animateRings() {
+  const circum = 226.2;
+  const targets = [18, 12, 7, 31]; // percentages
+  targets.forEach((pct, i) => {
+    const ring = document.getElementById('ring-' + (i+1));
+    if(!ring) return;
+    setTimeout(() => {
+      const offset = circum - (pct / 100) * circum;
+      ring.style.strokeDashoffset = offset;
+    }, i * 180);
+  });
+}
+
+// Build sleep visualization
+function buildSleepViz() {
+  const timeline = document.getElementById('sleep-timeline');
+  if(!timeline || timeline.children.length > 0) return;
+
+  // 24 blocks representing hours 0-23
+  // Pattern for a new parent's night
+  const types = [
+    'cry','feed','rest','cry','feed','rest','rest','cry',
+    'feed','rest','rest','cry','feed','rest','rest','rest',
+    'cry','feed','rest','cry','feed','rest','rest','rest'
+  ];
+
+  const colors = {
+    cry: 'rgba(74,66,176,0.55)',
+    feed: 'rgba(29,158,117,0.45)',
+    rest: 'rgba(255,255,255,0.06)'
+  };
+
+  types.forEach((type, i) => {
+    const block = document.createElement('div');
+    block.className = 'sleep-block';
+    block.style.background = colors[type];
+    block.title = `${String(i).padStart(2,'0')}:00`;
+    const label = document.createElement('div');
+    label.className = 'sleep-hour';
+    if(i % 4 === 0) label.textContent = i + 'h';
+    block.appendChild(label);
+    timeline.appendChild(block);
+  });
+}
+
+// ─── Cost viz animation ───
+function animateCostViz() {
+  document.querySelectorAll('.cost-bar-fill').forEach((fill, i) => {
+    setTimeout(() => {
+      fill.style.width = fill.dataset.width + '%';
+    }, i * 180);
+  });
+}
+
+// ─── Sperm factors animation ───
+function animateSpermFactors() {
+  document.querySelectorAll('.factor-fill').forEach((fill, i) => {
+    setTimeout(() => {
+      fill.style.width = fill.dataset.width + '%';
+    }, i * 120);
+  });
+}
+
+// Also trigger when topic cards open
+function triggerCostViz() {
+  setTimeout(animateCostViz, 100);
+  setTimeout(animateSpermFactors, 100);
+}
+
+// ─── Quiz ───
+let quizAnswered = [false,false,false,false,false];
+
+function selectQuiz(idx, btn, type) {
+  if(quizAnswered[idx]) return;
+  quizAnswered[idx] = true;
+
+  const card = document.getElementById('qcard-' + idx);
+  card.querySelectorAll('.quiz-option').forEach(b => {
+    b.classList.remove('selected');
+    b.style.pointerEvents = 'none';
+  });
+  btn.classList.add('selected');
+
+  document.getElementById('qreveal-' + idx).classList.add('show');
+  document.getElementById('qnext-' + idx).style.display = 'inline-flex';
+
+  // Update progress bar
+  const pct = ((idx + 1) / 5) * 100;
+  document.getElementById('quiz-progress-fill').style.width = pct + '%';
+  document.getElementById('quiz-step-label').textContent = '第 ' + (idx + 1) + ' 题 / 共 5 题';
+}
+
+function nextQuiz(nextIdx) {
+  if(nextIdx > 4) { showQuizResult(); return; }
+  const prev = document.querySelector('.quiz-card.active');
+  if(prev) {
+    prev.style.animation = 'none';
+    prev.classList.remove('active');
+  }
+  const next = document.getElementById('qcard-' + nextIdx);
+  next.classList.add('active');
+  next.style.animation = 'revealIn 0.4s ease';
+  document.getElementById('quiz-step-label').textContent = '第 ' + (nextIdx + 1) + ' 题 / 共 5 题';
+  document.querySelector('.quiz-container').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function showQuizResult() {
+  document.querySelector('.quiz-card.active')?.classList.remove('active');
+  const result = document.getElementById('quiz-result');
+  result.classList.add('show');
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ─── Topic Cards ───
+function toggleTopic(card) {
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('open'));
+  if(!isOpen) {
+    card.classList.add('open');
+    // Trigger any internal viz
+    triggerCostViz();
+  }
+}
+
+// ─── Prep Tabs ───
+function switchTab(name, evt) {
+  document.querySelectorAll('.prep-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.prep-content').forEach(c => c.classList.remove('active'));
+  if(evt && evt.target) evt.target.classList.add('active');
+  const content = document.getElementById('prep-' + name);
+  content.classList.add('active');
+  // Animate items in
+  content.querySelectorAll('.prep-item').forEach((item, i) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-8px)';
+    setTimeout(() => {
+      item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+      if(name === 'him') animateSpermFactors();
+    }, i * 80);
+  });
+}
+
+// ─── Phase Tabs ───
+function showPhase(name, btn) {
+  ['early','mid','late'].forEach(p => {
+    document.getElementById('phase-' + p).style.display = (p === name) ? 'block' : 'none';
+  });
+  btn.parentElement.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── Week Hidden ───
+function revealHidden(el) {
+  el.classList.toggle('revealed');
+}
+
+// ─── Scenario ───
+const scenarioFeedback = {
+  bad: { cls: 'bad', text: '问"还好吗"和"要不要去医院"虽然出于关心，但对一个正在呕吐的人来说，这些问题此刻回答不了，也增加了她需要回应你的压力。她需要的不是问题，是支持。' },
+  ok:  { cls: 'ok',  text: '站在门口等，是比进去打扰要好的选择。但"等着"仍然是被动的——她知道你在外面，但不知道你是否准备好了支持她。' },
+  good:{ cls: 'good',text: '这是最有效的支持方式。你提供了实际帮助（温水和毛巾），同时让她知道你在，没有给她增加额外压力。"你慢慢来"传递的是：我不急，我陪着你。' },
+  bad2:{ cls: 'bad', text: '去客厅等，虽然是"不打扰"，但对她来说，那种孤独感更深。她一个人在里面很难受，而你在外面一切如常。有时候，不在场，本身就是一种隔离。' }
+};
+
+function showScenario(type) {
+  const fb = scenarioFeedback[type];
+  const el = document.getElementById('sc-feedback');
+  el.className = 'scenario-feedback ' + fb.cls;
+  el.textContent = fb.text;
+  el.style.display = 'block';
+  document.getElementById('sc-reset').style.display = 'inline-block';
+  document.querySelectorAll('.scenario-choice').forEach(c => c.disabled = true);
+}
+
+function resetScenario() {
+  document.getElementById('sc-feedback').style.display = 'none';
+  document.getElementById('sc-reset').style.display = 'none';
+  document.querySelectorAll('.scenario-choice').forEach(c => c.disabled = false);
+}
+
+// ─── Letter ───
+function getLetter() {
+  const inputs = document.querySelectorAll('.starter-input');
+  const starters = ['我以前不知道', '我现在理解了', '我愿意承担', '我想对她说'];
+  let text = '';
+  inputs.forEach((inp, i) => {
+    const val = inp.value.trim();
+    if(val) text += starters[i] + '……' + val + '\n\n';
+  });
+  return text.trim() || '（还没有写任何内容）';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function copyLetter() {
+  const text = getLetter();
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('✓ 已复制到剪贴板'));
+  } else {
+    showToast('请手动选择文字复制');
+  }
+}
+
+function saveLetter() {
+  const text = getLetter();
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '给她的一封信.txt';
+  a.click();
+  showToast('✓ 已保存为文本文件');
+}
+
+// ─── Init sleep viz on load ───
+window.addEventListener('load', () => {
+  buildSleepViz();
+});
+</script>
+</body>
+</html>
